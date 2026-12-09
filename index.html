@@ -76,6 +76,7 @@
     td[data-nivel]::before { content: attr(data-nivel) ": "; color: var(--suave); font-size: .85rem; }
     td:last-child { padding-bottom: 14px; }
   }
+  .sims { margin-bottom: 16px; } .sims ul { margin: 0; padding-left: 18px; }
   footer { text-align: center; color: var(--suave); font-size: .85rem; padding: 0 0 40px; }
 </style>
 </head>
@@ -99,7 +100,7 @@ var CONCURSOS = [
   { id: "implurb", nome: "Implurb Manaus", info: "64 vagas autorizadas em 04/12/2026 · nível médio",
     edital: { lancado: false, texto: "Concurso autorizado. Banca e data ainda não definidas.", url: "" },
     drive: "https://drive.google.com/drive/folders/1dExo9IY1DH6s_uK84FkVpdNPk7W_sjjh" },
-  { id: "seduc", nome: "SEDUC-AM", info: "Assistente Técnico · banca Cesgranrio",
+  { id: "seduc", nome: "SEDUC-AM", info: "Professor de Matemática · banca Cesgranrio",
     edital: { lancado: false, texto: "Concurso autorizado com 7.862 vagas. Edital ainda não publicado.", url: "" },
     drive: "https://drive.google.com/drive/folders/1BcTspTfGTIUzXXTPD3nkBBH53LondaL1" }
 ];
@@ -115,6 +116,15 @@ function el(tag, attrs, filhos) {
 
 function linhaMateria(m) {
   var tr = el("tr", {}, [el("td", { "class": "mat", texto: m.cod + " · " + m.nome })]);
+  var geral = CAT.arquivos[m.cod + "-geral"];
+  if (geral && !NIVEIS.some(function (n) { return CAT.arquivos[m.cod + "-" + n[0]]; })) {
+    var td = el("td", { colspan: "3", "data-nivel": "Banco atual", "class": "links" }, [
+      el("a", { href: geral.caderno, texto: "Caderno (" + geral.qtd + ")" }),
+      el("a", { href: geral.gabarito, texto: "Gabarito comentado" }),
+      el("span", { "class": "pend", texto: "· níveis fácil, médio e difícil em produção" })]);
+    tr.appendChild(td);
+    return tr;
+  }
   NIVEIS.forEach(function (n) {
     var arq = CAT.arquivos[m.cod + "-" + n[0]];
     var td = el("td", { "data-nivel": n[1], "class": "links" });
@@ -151,9 +161,21 @@ function painel(c) {
     el("div", { "class": "questoes", id: "questoes-" + c.id }, [
       el("h3", { texto: "Questionários" }),
       el("p", { "class": "sub", texto: "Comece pelo fácil. Passe ao nível seguinte quando acertar 80% ou mais." }),
+      simulados(c.id),
       el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { texto: "Matéria" })].concat(NIVEIS.map(function (n) { return el("th", { texto: n[1] }); })))]), corpo])
     ])
   ]);
+}
+
+function simulados(id) {
+  var sims = (CAT.simulados || {})[id] || [];
+  if (!sims.length) return null;
+  return el("div", { "class": "bloco sims" }, [el("h3", { texto: "Simulados" }),
+    el("p", { texto: "Provas completas no formato da banca, com gabarito comentado." }),
+    el("ul", {}, sims.map(function (s) {
+      return el("li", { "class": "links" }, [el("strong", { texto: s.nome + ": " }),
+        el("a", { href: s.caderno, texto: "Caderno" }), el("a", { href: s.gabarito, texto: "Gabarito comentado" })]);
+    }))]);
 }
 
 var escolha = document.getElementById("escolha"), paineis = document.getElementById("paineis");
