@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Concursos · Nível médio</title>
+<meta name="description" content="Apostilas e listas de questões para os concursos do Implurb Manaus e da SEDUC-AM, nível médio.">
+<style>
+  :root {
+    --tinta: #14213d; --texto: #2b3447; --suave: #5b6577; --linha: #dde2ea;
+    --fundo: #f6f7f9; --cartao: #ffffff; --acento: #0f5c8c; --acento-escuro: #0b4468;
+    --ok: #1d6b3a; --aviso: #8a5a00; --aviso-fundo: #fff4dc;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  a { color: var(--acento); }
+  :focus-visible { outline: 3px solid #f0a202; outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  header.topo { padding: 56px 0 8px; text-align: center; }
+  header.topo h1 { margin: 0 0 8px; color: var(--tinta); font-size: clamp(1.7rem, 4.5vw, 2.4rem); letter-spacing: -0.02em; }
+  header.topo p { margin: 0 auto; max-width: 34em; color: var(--suave); }
+
+  .escolha { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 36px 0 28px; }
+  .concurso {
+    appearance: none; cursor: pointer; text-align: left;
+    width: min(100%, 300px); padding: 22px 22px 20px; border-radius: var(--raio);
+    background: var(--cartao); border: 2px solid var(--linha); color: var(--texto);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .concurso:hover { border-color: var(--acento); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,33,61,.08); }
+  .concurso[aria-selected="true"] { border-color: var(--acento); box-shadow: 0 0 0 4px rgba(15,92,140,.12); }
+  .concurso .nome { display: block; font-size: 1.35rem; font-weight: 700; color: var(--tinta); }
+  .concurso .info { display: block; margin-top: 4px; font-size: .92rem; color: var(--suave); }
+
+  .painel { display: none; padding-bottom: 56px; }
+  .painel.ativo { display: block; animation: entra .2s ease-out; }
+  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .painel.ativo { animation: none; } .concurso { transition: none; } }
+  .painel h2 { color: var(--tinta); margin: 0 0 4px; font-size: 1.4rem; }
+  .painel .sub { margin: 0 0 20px; color: var(--suave); }
+
+  .grade { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .bloco { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px; }
+  .bloco h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--tinta); }
+  .bloco p { margin: 0 0 14px; color: var(--suave); font-size: .95rem; }
+  .selo { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: .82rem; font-weight: 600; }
+  .selo.aviso { background: var(--aviso-fundo); color: var(--aviso); }
+  .selo.ok { background: #e4f4ea; color: var(--ok); }
+  .botao {
+    display: inline-block; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600;
+    background: var(--acento); color: #fff; min-height: 44px; line-height: 24px;
+  }
+  .botao:hover { background: var(--acento-escuro); }
+
+  .questoes { margin-top: 28px; }
+  .questoes h3 { color: var(--tinta); margin: 0 0 4px; }
+  .questoes .sub { margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+  th { font-size: .85rem; color: var(--suave); font-weight: 600; background: #fafbfc; }
+  tr:last-child td { border-bottom: 0; }
+  td.mat { font-weight: 600; color: var(--tinta); }
+  .links a { display: inline-block; margin: 2px 10px 2px 0; padding: 6px 0; }
+  .pend { color: var(--suave); font-size: .9rem; }
+  @media (max-width: 640px) {
+    thead { display: none; }
+    tr { display: block; border-bottom: 1px solid var(--linha); }
+    td { display: block; border: 0; padding: 6px 14px; }
+    td.mat { padding-top: 14px; }
+    td[data-nivel]::before { content: attr(data-nivel) ": "; color: var(--suave); font-size: .85rem; }
+    td:last-child { padding-bottom: 14px; }
+  }
+  footer { text-align: center; color: var(--suave); font-size: .85rem; padding: 0 0 40px; }
+</style>
+</head>
+<body>
+<header class="topo wrap">
+  <h1>Plataforma de Concursos</h1>
+  <p>Material de nível médio: apostilas por matéria e listas de questões em três níveis de dificuldade. Escolha o concurso.</p>
+</header>
+
+<main class="wrap">
+  <div class="escolha" role="tablist" aria-label="Concursos" id="escolha"></div>
+  <div id="paineis"></div>
+</main>
+
+<footer class="wrap">Questões de provas anteriores trazem a banca, o ano e o órgão. As demais foram elaboradas no estilo da banca.</footer>
+
+<script src="catalogo.js"></script>
+<script>
+// Concursos: editar aqui quando sair edital (status, link) ou mudar a pasta do Drive.
+var CONCURSOS = [
+  { id: "implurb", nome: "Implurb Manaus", info: "64 vagas autorizadas em 04/12/2026 · nível médio",
+    edital: { lancado: false, texto: "Concurso autorizado. Banca e data ainda não definidas.", url: "" },
+    drive: "https://drive.google.com/drive/folders/1dExo9IY1DH6s_uK84FkVpdNPk7W_sjjh" },
+  { id: "seduc", nome: "SEDUC-AM", info: "Assistente Técnico · banca Cesgranrio",
+    edital: { lancado: false, texto: "Concurso autorizado com 7.862 vagas. Edital ainda não publicado.", url: "" },
+    drive: "https://drive.google.com/drive/folders/1BcTspTfGTIUzXXTPD3nkBBH53LondaL1" }
+];
+var NIVEIS = [["facil", "Fácil"], ["medio", "Médio"], ["dificil", "Difícil"]];
+var CAT = window.CATALOGO || { materias: [], arquivos: {} };
+
+function el(tag, attrs, filhos) {
+  var e = document.createElement(tag);
+  for (var k in (attrs || {})) { if (k === "texto") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  (filhos || []).forEach(function (f) { if (f) e.appendChild(f); });
+  return e;
+}
+
+function linhaMateria(m) {
+  var tr = el("tr", {}, [el("td", { "class": "mat", texto: m.cod + " · " + m.nome })]);
+  NIVEIS.forEach(function (n) {
+    var arq = CAT.arquivos[m.cod + "-" + n[0]];
+    var td = el("td", { "data-nivel": n[1], "class": "links" });
+    if (arq) {
+      td.appendChild(el("a", { href: arq.caderno, texto: "Caderno (" + arq.qtd + ")" }));
+      td.appendChild(el("a", { href: arq.gabarito, texto: "Gabarito comentado" }));
+    } else {
+      td.appendChild(el("span", { "class": "pend", texto: "em produção" }));
+    }
+    tr.appendChild(td);
+  });
+  return tr;
+}
+
+function painel(c) {
+  var mats = CAT.materias.filter(function (m) { return m.concursos === "ambos" || m.concursos === c.id; });
+  var edital = c.edital.lancado
+    ? el("a", { "class": "botao", href: c.edital.url, target: "_blank", rel: "noopener", texto: "Abrir edital" })
+    : el("span", { "class": "selo aviso", texto: "Não lançado" });
+  var corpo = mats.length
+    ? el("tbody", {}, mats.map(linhaMateria))
+    : el("tbody", {}, [el("tr", {}, [el("td", { colspan: "4", "class": "pend", texto: "As listas estão em produção." })])]);
+  return el("section", { "class": "painel", id: "painel-" + c.id, role: "tabpanel", "aria-labelledby": "aba-" + c.id }, [
+    el("h2", { texto: c.nome }), el("p", { "class": "sub", texto: c.info }),
+    el("div", { "class": "grade" }, [
+      el("div", { "class": "bloco" }, [el("h3", { texto: "Edital" }), el("p", { texto: c.edital.texto }), edital]),
+      el("div", { "class": "bloco" }, [el("h3", { texto: "Apostilas" }),
+        el("p", { texto: "Uma apostila por matéria, em PDF, organizada em pastas no Google Drive." }),
+        el("a", { "class": "botao", href: c.drive, target: "_blank", rel: "noopener", texto: "Abrir no Drive" })]),
+      el("div", { "class": "bloco" }, [el("h3", { texto: "Questionários" }),
+        el("p", { texto: "300 questões por nível em cada matéria, com gabarito comentado." }),
+        el("a", { "class": "botao", href: "#questoes-" + c.id, texto: "Ver listas" })])
+    ]),
+    el("div", { "class": "questoes", id: "questoes-" + c.id }, [
+      el("h3", { texto: "Questionários" }),
+      el("p", { "class": "sub", texto: "Comece pelo fácil. Passe ao nível seguinte quando acertar 80% ou mais." }),
+      el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { texto: "Matéria" })].concat(NIVEIS.map(function (n) { return el("th", { texto: n[1] }); })))]), corpo])
+    ])
+  ]);
+}
+
+var escolha = document.getElementById("escolha"), paineis = document.getElementById("paineis");
+CONCURSOS.forEach(function (c) {
+  var b = el("button", { "class": "concurso", role: "tab", id: "aba-" + c.id, "aria-selected": "false", "aria-controls": "painel-" + c.id }, [
+    el("span", { "class": "nome", texto: c.nome }), el("span", { "class": "info", texto: c.info })]);
+  b.addEventListener("click", function () { abrir(c.id, true); });
+  escolha.appendChild(b);
+  paineis.appendChild(painel(c));
+});
+function abrir(id, rolar) {
+  CONCURSOS.forEach(function (c) {
+    var on = c.id === id;
+    document.getElementById("aba-" + c.id).setAttribute("aria-selected", on ? "true" : "false");
+    document.getElementById("painel-" + c.id).classList.toggle("ativo", on);
+  });
+  history.replaceState(null, "", "#" + id);
+  if (rolar) document.getElementById("painel-" + id).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+var h = location.hash.replace("#", "").split("-").pop();
+if (CONCURSOS.some(function (c) { return c.id === h; })) abrir(h, false);
+</script>
+</body>
+</html>
