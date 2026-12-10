@@ -163,6 +163,11 @@ window.CATALOGO = {
    "gabarito": "questionarios/M01/M01-geral-gabarito.pdf",
    "qtd": 50
   },
+  "M02-facil": {
+   "caderno": "questionarios/M02/M02-facil-caderno.pdf",
+   "gabarito": "questionarios/M02/M02-facil-gabarito.pdf",
+   "qtd": 300
+  },
   "M02-geral": {
    "caderno": "questionarios/M02/M02-geral-caderno.pdf",
    "gabarito": "questionarios/M02/M02-geral-gabarito.pdf",
@@ -208,6 +213,11 @@ window.CATALOGO = {
    "gabarito": "questionarios/M09/M09-geral-gabarito.pdf",
    "qtd": 50
   },
+  "M10-facil": {
+   "caderno": "questionarios/M10/M10-facil-caderno.pdf",
+   "gabarito": "questionarios/M10/M10-facil-gabarito.pdf",
+   "qtd": 300
+  },
   "M10-geral": {
    "caderno": "questionarios/M10/M10-geral-caderno.pdf",
    "gabarito": "questionarios/M10/M10-geral-gabarito.pdf",
@@ -217,6 +227,11 @@ window.CATALOGO = {
    "caderno": "questionarios/M11/M11-geral-caderno.pdf",
    "gabarito": "questionarios/M11/M11-geral-gabarito.pdf",
    "qtd": 50
+  },
+  "M12-facil": {
+   "caderno": "questionarios/M12/M12-facil-caderno.pdf",
+   "gabarito": "questionarios/M12/M12-facil-gabarito.pdf",
+   "qtd": 300
   },
   "M12-geral": {
    "caderno": "questionarios/M12/M12-geral-caderno.pdf",
@@ -267,6 +282,11 @@ window.CATALOGO = {
    "caderno": "questionarios/P2/P2-geral-caderno.pdf",
    "gabarito": "questionarios/P2/P2-geral-gabarito.pdf",
    "qtd": 50
+  },
+  "P3-facil": {
+   "caderno": "questionarios/P3/P3-facil-caderno.pdf",
+   "gabarito": "questionarios/P3/P3-facil-gabarito.pdf",
+   "qtd": 300
   },
   "P3-geral": {
    "caderno": "questionarios/P3/P3-geral-caderno.pdf",
