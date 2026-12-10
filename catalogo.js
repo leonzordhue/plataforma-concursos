@@ -223,6 +223,11 @@ window.CATALOGO = {
    "gabarito": "questionarios/M10/M10-geral-gabarito.pdf",
    "qtd": 50
   },
+  "M11-facil": {
+   "caderno": "questionarios/M11/M11-facil-caderno.pdf",
+   "gabarito": "questionarios/M11/M11-facil-gabarito.pdf",
+   "qtd": 300
+  },
   "M11-geral": {
    "caderno": "questionarios/M11/M11-geral-caderno.pdf",
    "gabarito": "questionarios/M11/M11-geral-gabarito.pdf",
